@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>APEX — Race replay and strategy</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
+<meta name="description" content="Replay Formula 1 races, compare pit strategy and audit historical lap forecasts offline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e52827' d='M1 27 19 5h7l5 22H14l5-6h4l-2-8-12 14Z'/%3E%3C/svg%3E">
+<style>/*css*/</style></head>
+<body data-view="race">
+<a href="#gpbtn" class="skip">Skip to race controls</a>
+<header>
+<div class="brand" aria-label="Apex"><svg viewBox="0 0 148 27" aria-hidden="true"><path fill="#e52827" d="M0 25 19 2H28L9 25ZM13 25 31 3 36 25H24L29 19H30L29 15 21 25Z"/><g transform="translate(48 3) skewX(-15)" fill="currentColor"><path d="M0 21 10 0H17L27 21H20L18 16H9L7 21ZM11 12H16L13.5 6Z" fill-rule="evenodd"/><path fill-rule="evenodd" d="M29 21V0H45Q52 0 52 7T45 14H35V21ZM35 5V9H44Q46 9 46 7T44 5Z"/><path d="M55 0H76V5H61V8H74V13H61V16H76V21H55ZM78 0H86L91 6 96 0H104L95 10 104 21H96L91 15 86 21H78L87 10Z"/></g></svg></div>
+<nav aria-label="Workspace"><button data-tab="race" class="on" aria-current="page"><i data-icon="replay"></i>Race replay</button><button data-tab="strategy"><i data-icon="strategy"></i>Strategy lab</button><button data-tab="metrics"><i data-icon="chart"></i>Model accuracy</button></nav><div id="meeting"><button id="gpbtn" title="Select Grand Prix" aria-haspopup="dialog"><span id="flag"></span><strong id="event"></strong><span id="eventyear"></span><i data-icon="chev"></i></button></div>
+
+<div class="utilities"><button id="theme" aria-label="Dark mode" aria-pressed="false"></button><button id="sources" title="Data, controls and model" aria-label="Data, controls and model"><i data-icon="info"></i></button></div>
+</header>
+<div id="shell">
+<main id="race" class="page">
+<aside class="tower"><div class="ph"><h2>Leaderboard</h2><select id="column" aria-label="Timing tower column"><option>Gap</option><option>Interval</option><option>Last lap</option><option>Next lap</option><option>Win %</option><option>Finish</option></select></div>
+<div class="grid labels"><span>Pos</span><span>Driver</span><span>Tyre</span><span id="colname">Gap</span></div><div id="drivers"></div></aside>
+<section class="circuit" aria-label="Circuit replay">
+<canvas id="land" aria-hidden="true"></canvas>
+<div id="map"></div>
+<div class="mapheader"><div class="place"><h1 id="location"></h1><div id="details"></div></div>
+<div class="tools"><div class="switch"><button aria-pressed="true" data-mode="model">Circuit</button><button aria-pressed="false" data-mode="sectors">Sectors</button></div><button id="expand" title="Enlarge map" aria-label="Enlarge map"><i data-icon="expand"></i></button></div></div>
+<div class="sideTools tools"><button id="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button><button id="resetview" title="Reset zoom">1×</button><button id="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button><button id="turns" title="Toggle corner numbers" aria-label="Show corner numbers">T1</button></div>
+<div class="mapfoot"><span id="scale"></span><span id="mapcaption">Illustrative terrain · Interpolated cars</span><div class="legend" hidden><b>S1</b><b>S2</b><b>S3</b></div><span class="spacer"></span><button id="aero" title="Highlight approximate aero zones"></button></div>
+<footer id="transport">
+<div class="transportbuttons"><button data-tab="race" id="return">Back to replay</button><button data-step="-1" title="Previous lap" aria-label="Previous lap"><i data-icon="prev"></i></button><button id="play" title="Play or pause" aria-label="Play"></button><button data-step="1" title="Next lap" aria-label="Next lap"><i data-icon="next"></i></button>
+<select id="speed" aria-label="Playback speed"><option>1×</option><option>5×</option><option selected>15×</option><option>30×</option><option>60×</option><option>120×</option></select></div>
+<div id="seek"><input type="range" id="scrub" aria-label="Race lap" min="1" step=".002"><div id="ticks"></div></div>
+<div class="lapjump"><label for="jump">Lap</label><input id="jump" aria-label="Jump to lap" type="number" min="1"><span id="total"></span></div><div class="clock"><i data-icon="timer"></i><span id="time"></span></div>
+</footer>
+</section>
+<section id="desk" aria-label="Selected driver">
+<div id="driver"></div>
+<div class="analysis">
+<div class="chartbar"><button data-graph="pace" aria-pressed="true">Lap pace</button><button data-graph="prob" aria-pressed="false">Win<span class="verbose">&nbsp;probability</span></button><button data-graph="finish" aria-pressed="false">Finish</button>
+<div class="spacer"></div><select id="window" aria-label="Chart history"><option value="12">12 laps</option><option value="24" selected>24 laps</option><option value="100">All laps</option></select></div>
+<section id="pace"><div class="ph"><h2 id="charttitle">Lap pace</h2><div class="key"><span>Actual</span><span>Forecast</span></div></div>
+<div id="chart" role="img" aria-label="Recorded and forecast lap time in seconds"></div></section>
+<section id="finish" hidden></section><section id="prob" hidden></section>
+</div>
+</section>
+</main>
+<main id="strategy" class="page" hidden></main>
+<main id="metrics" class="page" hidden></main>
+</div>
+<dialog id="dialog" aria-labelledby="modalTitle"></dialog><div id="tip" hidden></div>
+<script>const DATA=/*data*/;/*js*/</script></body></html>

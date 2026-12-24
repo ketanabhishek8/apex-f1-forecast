@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env*
+data/
+work/*
+!work/scored.json
+!work/v1/
+work/v1/*
+!work/v1/scored.json
+outputs/*.zip
+.venv/

@@ -1,0 +1,68 @@
+.utilities{display:flex;align-items:center;gap:5px}
+.utilities button{width:32px;height:36px;color:var(--muted);border-radius:7px}
+.utilities button:hover{color:var(--ink);background:var(--paper)}
+body[data-view="metrics"] .utilities{margin-left:auto}
+#meeting,#gpbtn strong{min-width:0}
+#gpbtn strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#finish{flex:1;min-height:0;display:flex;flex-direction:column;font-size:12px}
+.finishLine,.hazards{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.finishLine{padding-block:8px}
+.finishLine b{font-size:14px}
+#fieldView{font-weight:650;color:#bb2021;gap:4px}
+#fieldView svg{width:14px}
+.distribution{display:flex;gap:3px;flex:1;margin:4px 0 20px;border-bottom:1px solid var(--line)}
+.distribution span{flex:1;position:relative}
+.distribution span:hover{background:var(--paper)}
+.distribution small{position:absolute;top:100%;margin-top:3px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}
+.distribution i{width:100%;bottom:0;position:absolute;background:var(--team);border-radius:2px 2px 0 0}
+.hazards{padding-top:5px;color:var(--muted);font-size:11px}
+.hazards b{color:var(--ink)}
+@media(max-width:1380px){.chartbar{gap:12px}.chartbar .verbose{display:none}}
+@media(max-width:1110px){.chartbar{gap:9px}.hazards,.finishLine{font-size:10.5px}.finishLine b{font-size:12px}}
+@media(max-width:760px){.utilities{grid-column:3;grid-row:1;gap:0}#meeting{width:100%}.chartbar{gap:16px}}
+@media(max-width:390px){.utilities button,.utilities #sources{width:26px}#gpbtn .ic svg{width:14px}#gpbtn{gap:3px}.chartbar{gap:11px}}
+:root[data-theme=dark]{color-scheme:dark;--ink:#f2f5f8;--muted:#afbcc9;--line:#303a45;--paper:#222b35;--red:#ff655e;--base:#10151b;--elev:#192029;background:var(--base)}
+[data-theme=dark] *{scrollbar-color:#506071 transparent}
+[data-theme=dark] :is(header,.tower,#desk,.skip,td:first-child,.rtitle,dialog){background:var(--base);border-color:var(--line)}
+[data-theme=dark] :is(.drow,th,td,.sDriver,.carno,.tags span:last-child){border-color:var(--line)}
+[data-theme=dark] :is(.place h1,.val,.drow,#charttitle b,.trackIcon,#flag){color:var(--ink)}
+[data-theme=dark] :is(#details,.mapfoot,.labels,.mini,.forecastlabel,.stamp,.axis,.rank,.compound small,.range,.tags,.split,.carno,.result summary){color:var(--muted)}
+[data-theme=dark] :is(select,input:not([type=range]),#gpbtn,.tower select,th,.labels,.boxbtn,.readout,.metricsTop){border-color:var(--line);color:var(--ink);background:var(--elev)}
+[data-theme=dark] :is(select:focus,select:hover,#gpbtn:hover,input:focus){border-color:#7d90a3}
+[data-theme=dark] :is(.drow:hover,.wrow:hover,.rounds button:hover,tr:hover td,.tools button:hover,.mapfoot button:hover,.wrow i){background:#26323e;color:var(--ink)}
+[data-theme=dark] :is(button:hover,a,.cta,.worse,#readstop,.textbtn,#fieldView,#defaults){color:#ff8079}
+[data-theme=dark] .drow.selected{background:color-mix(in srgb,var(--team) 21%,#18202a);box-shadow:inset 3px 0 var(--team);color:white}
+[data-theme=dark] .selected :is(.rank,.compound small){color:white}
+[data-theme=dark] .badge{filter:drop-shadow(0 0 1px #ffffff80)}
+[data-theme=dark] .badge:is([alt="Audi"],[alt="Mercedes"],[alt="Cadillac"],[alt="Aston Martin"]){filter:brightness(0) invert(.95)}
+[data-theme=dark] .photo:before{background:color-mix(in srgb,var(--team) 22%,#161d25)}
+[data-theme=dark] .tags b{background:#36424f}
+[data-theme=dark] .circuit{background:#151e27}
+[data-theme=dark] :is(.tools>button,.switch,.mapfoot button){background:#212c37;box-shadow:0 2px 7px #05080ca1,inset 0 0 0 1px #ffffff17}
+[data-theme=dark] :is(.switch button[aria-pressed=true],.tools button.on,.mapfoot .on,.seasons button[aria-pressed=true]){background:#eef3f8;color:#10151b}
+[data-theme=dark] .turnMark text{fill:#edf3fa;stroke:#111921}
+[data-theme=dark] .turnMark:hover circle{fill:#111921}
+[data-theme=dark] #markers [data-id]>path{stroke:#e4edf7}
+[data-theme=dark] footer{background:#0b1016;box-shadow:0 4px 12px #0005,inset 0 0 0 1px #35414d}
+[data-theme=dark] :is(#speed,#jump){background:#283440}
+[data-theme=dark] .chartbar button[aria-pressed=true]:after,[data-theme=dark] .key span:first-child:before{background:var(--ink)}
+[data-theme=dark] .sim:first-child{background:#151c24}
+[data-theme=dark] .stopbars{background:linear-gradient(transparent 49%,var(--line) 49% 50%,transparent 50%);border-color:var(--line)}
+[data-theme=dark] .stopbars i{background:#6b7987}
+[data-theme=dark] .stopbars .comparing i{background:#ecf3fa}
+[data-theme=dark] .stopbars :is(.fastest,button:hover) i{background:var(--red)}
+[data-theme=dark] .rounds button.on{color:#ff958b;background:#412429}
+[data-theme=dark] .better{color:#6cdeb5}
+[data-theme=dark] .meter span{background:linear-gradient(to right,#dbe4ed var(--pct),#313b45 var(--pct))}
+[data-theme=dark] #tip{background:#f3f6fa;color:#151a22}
+[data-theme=dark] dialog{outline:1px solid var(--line)}
+[data-theme=dark] dialog::backdrop{background:#04070bc9}
+
+
+[data-theme=dark] .switch button:not([aria-pressed=true]),[data-theme=dark] #sources{color:var(--muted)}
+[data-theme=dark] .badge[alt="Racing Bulls"]{filter:brightness(1.65) saturate(.78)}
+[data-theme=dark] #gpbtn{background:var(--elev);border-color:var(--line)}
+@media(max-width:760px){[data-theme=dark] #gpbtn{background:transparent}}
+[data-theme=dark] .legend b{color:var(--ink)}
+[data-theme=dark] :is(.switch button[aria-pressed=true],.tools button.on,.mapfoot .on):hover{color:#10151b}
+@media(min-width:1381px) and (max-width:1510px){.chartbar{gap:13px}}
